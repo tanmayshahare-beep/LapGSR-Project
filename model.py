@@ -48,8 +48,21 @@ class LapGSR(nn.Module):
     def forward(self, thermal_lr, rgb_hr):
         pyr_rgb = laplacian_pyramid(rgb_hr, 3)
         l1, l2, l3 = pyr_rgb
-        ltb = self.LTB(thermal_lr) * l1.mean(dim=1, keepdim=True)
-        mtb = self.MTB(ltb + l2.mean(dim=1, keepdim=True))
-        htb = self.HTB(mtb + l3.mean(dim=1, keepdim=True))
+        
+        # Process thermal LR through LTB
+        ltb = self.LTB(thermal_lr)
+        
+        # Resize l1 to match ltb dimensions and multiply
+        l1_resized = F.interpolate(l1.mean(dim=1, keepdim=True), size=ltb.shape[2:], mode='bilinear', align_corners=False)
+        ltb = ltb * l1_resized
+        
+        # Resize l2 to match ltb dimensions and add
+        l2_resized = F.interpolate(l2.mean(dim=1, keepdim=True), size=ltb.shape[2:], mode='bilinear', align_corners=False)
+        mtb = self.MTB(ltb + l2_resized)
+        
+        # Resize l3 to match mtb dimensions and add
+        l3_resized = F.interpolate(l3.mean(dim=1, keepdim=True), size=mtb.shape[2:], mode='bilinear', align_corners=False)
+        htb = self.HTB(mtb + l3_resized)
+        
         output = self.final(htb)
         return F.interpolate(output, scale_factor=4, mode='bilinear', align_corners=False)
