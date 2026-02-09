@@ -1,0 +1,91 @@
+##Data sources:
+
+Satellite imagery datasets like Sentinel-2 (RGB) and Landsat 8 (thermal) obtained via Google Earth Engine.
+
+Alternatively, commercial or simulated datasets with paired RGB and thermal images
+
+
+##Tools:
+
+
+Google Earth Engine: for querying, cropping, and exporting optical and thermal satellite data.
+
+GDAL / Rasterio: Python libraries for geospatial image processing.
+
+OpenCV, PIL: for image preprocessing and augmentation.
+
+Python 3 environment (e.g., Anaconda).
+
+PyTorch framework for deep learning.
+
+Required libraries: torchvision, numpy, scipy, scikit-image, Pillow
+
+PyTorch for model and training implementation.
+
+Pretrained VGG network for perceptual loss.
+
+TensorBoard or Weights & Biases for experiment tracking.
+
+YAML or JSON for configuration management.
+
+Matplotlib, Seaborn for plotting results.
+
+Metrics libraries or custom implementations.
+
+Python scripts or REST APIs for inference.
+
+
+
+##Tasks:
+
+
+Download or simulate paired HR optical and LR thermal image datasets.
+
+Align/co-register RGB and thermal images spatially.
+
+Downscale HR thermal images to simulate low-res inputs (for supervised training).
+
+Organize dataset folder structure for training/validation/testing.
+
+
+##Model Development
+
+Implement the LapGSR architecture or other multimodal super-resolution models.
+
+Integrate physics-guided and energy conservation loss functions.
+
+Use perceptual and pixel-wise losses for supervised learning.
+
+
+##Training Pipeline
+
+Load and preprocess data with DataLoader.
+
+Train model using your composite loss functions.
+
+Save model checkpoints and logs.
+
+
+##Validation and Testing
+
+Evaluate model on validation and test sets.
+
+Compute metrics: PSNR, SSIM.
+
+Visualize and compare super-resolved thermal images with ground truth.
+
+
+##Deployment and Inference
+
+Run trained model on new LR thermal + HR optical images.
+
+Generate and save high-res thermal outputs.
+
+
+##Enhancements
+
+Experiment with GANs for sharper texture generation.
+
+Explore domain adaptation if synthetic training data is used.
+
+Optimize model for edge deployment with model compression.

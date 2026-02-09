@@ -1,0 +1,36 @@
+# Dataset paths
+data:
+  train_rgb_dir: "data/train/rgb/"
+  train_thermal_lr_dir: "data/train/thermal_lr/"
+  train_thermal_hr_dir: "data/train/thermal_hr/"
+  val_rgb_dir: "data/val/rgb/"
+  val_thermal_lr_dir: "data/val/thermal_lr/"
+  val_thermal_hr_dir: "data/val/thermal_hr/"
+  test_rgb_dir: "data/test/rgb/"
+  test_thermal_lr_dir: "data/test/thermal_lr/"
+
+# Training parameters
+training:
+  batch_size: 8
+  num_epochs: 100
+  learning_rate: 0.0001
+  device: "cuda"  # or "cpu"
+
+# Loss weights
+loss_weights:
+  pixel_loss: 1.0
+  perceptual_loss: 0.01
+  physics_guided_loss: 0.1
+  energy_conservation_loss: 0.1
+
+# Checkpoints, outputs, and logs
+paths:
+  checkpoints_dir: "checkpoints/"
+  outputs_dir: "outputs/sr_thermal/"
+  logs_dir: "outputs/logs/"
+
+# Model parameters (customize as needed)
+model:
+  scale_factor: 4
+  num_features: 32
+  num_residual_blocks: 2
