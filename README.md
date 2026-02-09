@@ -247,7 +247,7 @@ If you use this code in your research, please cite:
 
 ```
 @misc{lapgsr2023,
-  author = {Author Name},
+  author = Tanmay Shahare,
   title = {LapGSR: Laplacian Pyramid Guided Thermal Image Super-Resolution},
   year = {2023},
   publisher = {GitHub},
